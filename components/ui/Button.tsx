@@ -1,108 +1,68 @@
-import Link from "next/link";
-import { cn } from "@/utils/cn";
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "ghost";
-type ButtonSize = "sm" | "md" | "lg";
+const buttonVariants = cva(
+  "group inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent text-sm font-medium whitespace-nowrap transition-all duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#10B981]/60 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  {
+    variants: {
+      variant: {
+        default:
+          "bg-[#10B981] text-[#060A10] font-semibold shadow-sm shadow-[#10B981]/25 hover:bg-[#34D399]",
+        outline:
+          "border-slate-300 bg-white text-slate-900 hover:border-[#10B981]/60 dark:border-[#1E293B] dark:bg-[#0D1420] dark:text-[#F1F5F9] dark:hover:border-[#10B981]/60 dark:hover:bg-[#131C2B]",
+        secondary:
+          "border-slate-300 bg-slate-100 text-slate-900 hover:border-[#818CF8]/60 dark:border-[#1E293B] dark:bg-[#131C2B] dark:text-[#F1F5F9] dark:hover:border-[#818CF8]/60",
+        ghost:
+          "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[#94A3B8] dark:hover:bg-white/5 dark:hover:text-[#F1F5F9]",
+        link: "text-[#10B981] underline-offset-4 hover:underline",
+      },
+      size: {
+        default: "h-11 px-5 py-2.5",
+        sm: "h-9 px-3.5 text-xs",
+        lg: "h-12 px-6 text-base",
+        icon: "size-9",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  },
+);
 
-type BaseProps = {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
+type CommonProps = VariantProps<typeof buttonVariants> & {
   className?: string;
-  children: ReactNode;
+  children?: React.ReactNode;
 };
 
-type ButtonAsLink = BaseProps & {
-  href: string;
-  external?: boolean;
-  download?: boolean | string;
-  onClick?: () => void;
-};
+type AnchorButtonProps = CommonProps &
+  React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+    href: string;
+  };
 
-type ButtonAsButton = BaseProps & {
-  type?: "button" | "submit";
-  onClick?: () => void;
-  disabled?: boolean;
-};
+type NativeButtonProps = CommonProps &
+  React.ButtonHTMLAttributes<HTMLButtonElement> & {
+    href?: undefined;
+  };
 
-type ButtonProps = ButtonAsLink | ButtonAsButton;
+export type ButtonProps = AnchorButtonProps | NativeButtonProps;
 
-const baseClasses =
-  "group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/60 disabled:pointer-events-none disabled:opacity-50";
+export function Button({
+  className,
+  variant = "default",
+  size = "default",
+  ...props
+}: ButtonProps) {
+  const classes = cn(buttonVariants({ variant, size, className }));
 
-const variants: Record<ButtonVariant, string> = {
-  primary:
-    "bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-600 text-white shadow-lg shadow-violet-600/25 hover:shadow-violet-600/40 hover:brightness-110",
-  secondary:
-    "border border-zinc-300 bg-white text-zinc-700 shadow-sm backdrop-blur-md hover:border-violet-400 hover:text-violet-700 dark:border-white/15 dark:bg-white/5 dark:text-zinc-100 dark:shadow-none dark:hover:border-violet-500/50 dark:hover:bg-white/10 dark:hover:text-white",
-  ghost: "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-white",
-};
-
-const sizes: Record<ButtonSize, string> = {
-  sm: "px-4 py-2 text-sm",
-  md: "px-6 py-3 text-sm",
-  lg: "px-8 py-4 text-base",
-};
-
-export default function Button(props: ButtonProps) {
-  const {
-    variant = "primary",
-    size = "md",
-    className,
-    children,
-    ...rest
-  } = props;
-
-  const classes = cn(baseClasses, variants[variant], sizes[size], className);
-
-  const content = (
-    <>
-      <span className="relative z-10 flex items-center gap-2">{children}</span>
-      <span className="pointer-events-none absolute inset-0 rounded-full bg-white/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-    </>
-  );
-
-  if ("href" in rest) {
-    const { href, external, download, onClick } = rest;
-    if (external || download) {
-      return (
-        <motion.a
-          href={href}
-          download={download}
-          className={cn(classes, "relative")}
-          onClick={onClick}
-          target={download ? undefined : "_blank"}
-          rel="noopener noreferrer"
-          whileTap={{ scale: 0.96 }}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          {content}
-        </motion.a>
-      );
-    }
-    return (
-      <motion.div whileTap={{ scale: 0.96 }} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-        <Link href={href} className={cn(classes, "relative")} onClick={onClick}>
-          {content}
-        </Link>
-      </motion.div>
-    );
+  if ("href" in props && props.href !== undefined) {
+    const { href, ...anchorProps } = props as AnchorButtonProps;
+    return <a href={href} className={classes} {...anchorProps} />;
   }
 
-  const { type = "button", onClick, disabled } = rest;
-  return (
-    <motion.button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className={cn(classes, "relative")}
-      whileTap={{ scale: 0.96 }}
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-    >
-      {content}
-    </motion.button>
-  );
+  return <button type="button" className={classes} {...(props as NativeButtonProps)} />;
 }
+
+export { buttonVariants };
+export default Button;

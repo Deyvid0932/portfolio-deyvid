@@ -4,82 +4,89 @@ import { motion } from "framer-motion";
 import { skillCategories } from "@/data/skills";
 import Container from "./ui/Container";
 import SectionHeader from "./ui/SectionHeader";
-import { cn } from "@/utils/cn";
+import SpotlightCard from "./ui/SpotlightCard";
+import { cn } from "@/lib/utils";
 
 export default function Skills() {
   return (
-    <section id="tecnologias" className="relative py-16 sm:py-24 lg:py-32">
+    <section id="habilidades" className="py-14 sm:py-20">
       <Container>
         <SectionHeader
-          title="Habilidades & Especialidades"
-          description="Ecosistema de tecnologías y herramientas que domino divididas por área de especialización."
+          eyebrow="Habilidades"
+          title="Stack tecnológico"
+          description="Tecnologías y herramientas aplicadas en mis proyectos Full Stack, backend e IA."
         />
 
-        <div className="flex flex-col gap-6 sm:gap-8">
-          {skillCategories.map((category, i) => (
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {skillCategories.map((category, idx) => (
             <motion.div
               key={category.id}
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="glass rounded-2xl sm:rounded-3xl border border-zinc-200/80 p-6 sm:p-8 lg:p-10 shadow-sm backdrop-blur-xl transition-all duration-300 hover:border-violet-500/30 dark:border-white/10 dark:hover:border-violet-500/30"
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{
+                duration: 0.45,
+                delay: idx * 0.05,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex"
             >
-              <div className="grid gap-6 sm:gap-8 lg:grid-cols-[310px_1fr] lg:items-center">
-                {/* Info de la Categoría */}
-                <div className="flex flex-col justify-center border-b border-zinc-200/70 pb-5 sm:pb-6 dark:border-white/10 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8 lg:py-2">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={cn(
-                        "inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wider",
-                        category.badge,
-                      )}
-                    >
-                      {category.title}
-                    </span>
-                    <span className="text-xs text-zinc-400 dark:text-zinc-500">
-                      {category.skills.length} herramientas
-                    </span>
-                  </div>
-                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-sm">
-                    {category.description}
-                  </p>
+              <SpotlightCard
+                spotlightColor={
+                  category.id === "backend" || category.id === "ai"
+                    ? "rgba(129, 140, 248, 0.15)"
+                    : "rgba(16, 185, 129, 0.15)"
+                }
+                className="flex w-full flex-col p-5"
+              >
+                <div className="mb-3.5 flex items-center justify-between gap-2">
+                  <span
+                    className={cn(
+                      "inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold",
+                      category.accent,
+                    )}
+                  >
+                    {category.title}
+                  </span>
+                  <span className="text-xs text-slate-500 dark:text-[#94A3B8]">
+                    {category.skills.length}
+                  </span>
                 </div>
 
-                {/* Fila de Tecnologías (Grid adaptativo) */}
-                <div className="grid grid-cols-2 gap-3 sm:gap-3.5 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
-                  {category.skills.map((skill) => (
-                    <motion.div
-                      key={skill.name}
-                      whileHover={{ scale: 1.05, y: -3 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                      className="group relative flex flex-col items-center justify-center gap-2.5 sm:gap-3 rounded-xl sm:rounded-2xl border border-zinc-200/90 bg-white/80 p-3.5 sm:p-4 text-center shadow-xs backdrop-blur-md transition-all duration-200 hover:border-violet-400/50 hover:bg-white hover:shadow-lg hover:shadow-violet-500/5 dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-violet-500/40 dark:hover:bg-white/[0.08]"
-                    >
-                      {/* Contenedor del Icono con tamaño consistente y centrado estricto */}
-                      <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-zinc-100/90 shadow-inner transition-transform duration-300 group-hover:scale-110 dark:bg-white/5 shrink-0">
+                <div className="grid grid-cols-2 gap-2">
+                  {category.skills.map((skill) => {
+                    const isMonochromeBrand =
+                      skill.name === "GitHub" || skill.name === "Vercel";
+
+                    return (
+                      <motion.div
+                        key={skill.name}
+                        whileHover={{ y: -2, scale: 1.03 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 22,
+                        }}
+                        className="group/chip flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2 transition-colors hover:border-[#10B981]/50 hover:bg-white dark:border-[#1E293B] dark:bg-[#131C2B] dark:hover:border-[#10B981]/45 dark:hover:bg-[#182336]"
+                      >
                         <skill.icon
                           className={cn(
-                            "h-6 w-6 shrink-0 transition-transform duration-200 drop-shadow-xs",
-                            skill.name === "GitHub" || skill.name === "Next.js"
-                              ? "text-zinc-900 dark:text-white"
-                              : ""
+                            "h-4 w-4 shrink-0 transition-transform duration-200 group-hover/chip:scale-110",
+                            isMonochromeBrand ? "text-slate-900 dark:text-[#F1F5F9]" : "",
                           )}
                           style={
-                            skill.name === "GitHub" || skill.name === "Next.js"
-                              ? undefined
-                              : { color: skill.iconColor }
+                            isMonochromeBrand ? undefined : { color: skill.iconColor }
                           }
                         />
-                      </div>
-
-                      {/* Nombre de la tecnología centrado */}
-                      <span className="text-xs sm:text-sm font-semibold tracking-tight text-zinc-800 transition-colors group-hover:text-zinc-950 dark:text-zinc-200 dark:group-hover:text-white truncate max-w-full">
-                        {skill.name}
-                      </span>
-                    </motion.div>
-                  ))}
+                        <span className="truncate text-xs font-medium text-slate-800 dark:text-[#F1F5F9]">
+                          {skill.name}
+                        </span>
+                      </motion.div>
+                    );
+                  })}
                 </div>
-              </div>
+              </SpotlightCard>
             </motion.div>
           ))}
         </div>

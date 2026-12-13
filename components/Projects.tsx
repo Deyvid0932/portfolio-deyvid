@@ -1,13 +1,14 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   LuGithub,
   LuExternalLink,
+  LuArrowUpRight,
   LuPlay,
-  LuX,
   LuClock,
   LuChevronLeft,
   LuChevronRight,
@@ -16,6 +17,12 @@ import { projects, type Project } from "@/data/projects";
 import Container from "./ui/Container";
 import SectionHeader from "./ui/SectionHeader";
 import Badge from "./ui/Badge";
+import Button from "./ui/Button";
+import SpotlightCard from "./ui/SpotlightCard";
+
+const ProjectDetailModal = dynamic(() => import("./ProjectDetailModal"), {
+  ssr: false,
+});
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -34,7 +41,7 @@ export default function Projects() {
 
     const firstCard = el.firstElementChild as HTMLElement | null;
     if (firstCard) {
-      const cardStep = firstCard.offsetWidth + 24; // gap-6 = 24px
+      const cardStep = firstCard.offsetWidth + 24;
       const index = Math.round(scrollLeft / cardStep);
       setActiveIndex(Math.min(Math.max(index, 0), projects.length - 1));
     }
@@ -69,47 +76,35 @@ export default function Projects() {
     }
   };
 
-  const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    if (e.key === "Escape") {
-      setSelectedProject(null);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (selectedProject) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [selectedProject, handleKeyDown]);
-
   return (
-    <section id="proyectos" className="relative py-10 sm:py-12 lg:py-12">
+    <section id="proyectos" className="py-14 sm:py-20">
       <Container>
         <SectionHeader
-          title="Proyectos de Impacto"
-          description="Una selección de proyectos donde combino ingeniería de software con inteligencia artificial para crear productos con impacto real."
-          className="mb-4 sm:mb-6"
+          eyebrow="Proyectos"
+          title="Soluciones construidas"
+          description="Haz clic en cualquier proyecto para ver su video demo, arquitectura y decisiones técnicas."
+          className="mb-6 sm:mb-8"
         />
 
+        {/* Controles del carrusel */}
         <div className="mb-4 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2" role="tablist" aria-label="Indicadores del carrusel de proyectos">
+          <div
+            className="flex items-center gap-2"
+            role="tablist"
+            aria-label="Indicadores de proyectos"
+          >
             {projects.map((project, index) => (
               <button
                 key={project.slug}
                 type="button"
+                role="tab"
                 onClick={() => scrollToIndex(index)}
                 aria-label={`Ir al proyecto ${index + 1}: ${project.title}`}
                 aria-selected={activeIndex === index}
                 className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
                   activeIndex === index
-                    ? "w-7 bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-500"
-                    : "w-2 bg-zinc-300 hover:bg-zinc-400 dark:bg-white/20 dark:hover:bg-white/40"
+                    ? "w-7 bg-gradient-to-r from-[#10B981] to-[#818CF8]"
+                    : "w-2 bg-slate-300 hover:bg-slate-400 dark:bg-[#1E293B] dark:hover:bg-slate-600"
                 }`}
               />
             ))}
@@ -121,7 +116,7 @@ export default function Projects() {
               onClick={() => scrollByCard("prev")}
               disabled={!canScrollPrev}
               aria-label="Proyecto anterior"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-zinc-200/80 bg-white/80 text-zinc-700 shadow-sm backdrop-blur-md transition-all hover:border-violet-500/50 hover:text-violet-600 disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/10 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:border-violet-400/40 dark:hover:text-violet-300"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:border-[#10B981]/50 hover:text-[#10B981] disabled:cursor-not-allowed disabled:opacity-35 dark:border-[#1E293B] dark:bg-[#0D1420] dark:text-[#F1F5F9]"
             >
               <LuChevronLeft size={18} />
             </button>
@@ -130,222 +125,150 @@ export default function Projects() {
               onClick={() => scrollByCard("next")}
               disabled={!canScrollNext}
               aria-label="Siguiente proyecto"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-zinc-200/80 bg-white/80 text-zinc-700 shadow-sm backdrop-blur-md transition-all hover:border-violet-500/50 hover:text-violet-600 disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/10 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:border-violet-400/40 dark:hover:text-violet-300"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:border-[#10B981]/50 hover:text-[#10B981] disabled:cursor-not-allowed disabled:opacity-35 dark:border-[#1E293B] dark:bg-[#0D1420] dark:text-[#F1F5F9]"
             >
               <LuChevronRight size={18} />
             </button>
           </div>
         </div>
 
+        {/* Carrusel horizontal de 4 proyectos */}
         <div
           ref={carouselRef}
           onScroll={updateScrollState}
-          className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {projects.map((project, i) => (
+          {projects.map((project, idx) => (
             <motion.article
               key={project.slug}
-              initial={{ opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              whileHover={{ y: -6 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-              className="group glass relative flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-zinc-200/80 shadow-sm transition-all duration-300 hover:border-violet-500/50 hover:shadow-2xl hover:shadow-violet-500/15 sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] dark:border-white/10 dark:hover:border-violet-400/40 dark:hover:shadow-violet-500/25"
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{
+                duration: 0.45,
+                delay: idx * 0.06,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex w-full shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
             >
-              {/* Miniatura del Proyecto con Botón de Play integrado */}
-              <div
-                onClick={() => {
-                  if (project.videoUrl) setSelectedProject(project);
-                }}
-                className="relative aspect-video overflow-hidden bg-zinc-950 cursor-pointer"
-                role="button"
-                tabIndex={0}
-                aria-label={`Ver demostración en video de ${project.title}`}
-                onKeyDown={(e) => {
-                  if ((e.key === "Enter" || e.key === " ") && project.videoUrl) {
-                    setSelectedProject(project);
-                  }
-                }}
+              <SpotlightCard
+                spotlightColor={
+                  idx % 2 === 0 ? "rgba(16, 185, 129, 0.15)" : "rgba(129, 140, 248, 0.15)"
+                }
+                className="flex w-full flex-col"
               >
-                <Image
-                  src={project.image}
-                  alt={`Captura del proyecto ${project.title}`}
-                  fill
-                  priority={i < 2}
-                  quality={90}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                />
-
-                {/* Sombreado ambiental */}
-                <div className="absolute inset-0 bg-zinc-950/30 transition-colors duration-300 group-hover:bg-zinc-950/20" />
-                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/50 via-transparent to-transparent" />
-
-                {/* Tag de Duración */}
-                {project.videoDuration && (
-                  <div className="absolute top-3 right-3 z-10 flex items-center gap-1 rounded-md border border-white/10 bg-black/65 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-md">
-                    <LuClock size={12} />
-                    <span>{project.videoDuration}</span>
+                <div className="flex h-full flex-col">
+                  {/* Portada + Play */}
+                  <div
+                    onClick={() => setSelectedProject(project)}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Ver detalle y video de ${project.title}`}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedProject(project);
+                      }
+                    }}
+                    className="group relative aspect-video cursor-pointer overflow-hidden border-b border-slate-200/80 bg-[#060A10] dark:border-[#1E293B]"
+                  >
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      priority={idx < 2}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-[#060A10]/25 transition-colors duration-300 group-hover:bg-[#060A10]/10" />
+                    {project.videoDuration && (
+                      <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-md border border-white/15 bg-[#060A10]/80 px-2 py-0.5 text-[11px] font-medium text-[#F1F5F9] backdrop-blur-sm">
+                        <LuClock size={12} />
+                        {project.videoDuration}
+                      </span>
+                    )}
+                    {project.videoUrl && (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <motion.span
+                          whileHover={{ scale: 1.12 }}
+                          whileTap={{ scale: 0.95 }}
+                          className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981] text-[#060A10] shadow-lg shadow-[#10B981]/35"
+                        >
+                          <span className="absolute inset-0 rounded-full bg-[#10B981] opacity-0 transition-opacity duration-300 group-hover:animate-ping group-hover:opacity-35" />
+                          <LuPlay size={18} className="ml-0.5 fill-current" />
+                        </motion.span>
+                      </div>
+                    )}
                   </div>
-                )}
 
-                {/* Botón de Play Minimalista */}
-                {project.videoUrl && (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="relative flex h-13 w-13 items-center justify-center rounded-full bg-gradient-to-tr from-blue-600 via-violet-600 to-cyan-500 text-white shadow-xl shadow-violet-600/40 backdrop-blur-md transition-all duration-300 group-hover:scale-115 group-hover:shadow-violet-600/60">
-                      <span className="absolute inset-0 rounded-full bg-violet-400 opacity-0 transition-opacity duration-300 group-hover:opacity-40 group-hover:animate-ping" />
-                      <LuPlay size={20} className="ml-0.5 fill-white text-white drop-shadow-sm" />
+                  {/* Contenido compacto */}
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#10B981]">
+                        {project.category}
+                      </span>
+                      <h3 className="mt-1.5 text-lg font-bold text-slate-900 dark:text-[#F1F5F9]">
+                        {project.title}
+                      </h3>
+                      <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8] sm:text-sm">
+                        {project.shortDescription}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {project.tags.map((tag) => (
+                          <Badge key={tag}>{tag}</Badge>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-200/80 pt-4 dark:border-[#1E293B]">
+                      <Button
+                        type="button"
+                        size="sm"
+                        onClick={() => setSelectedProject(project)}
+                      >
+                        Ver detalle
+                        <LuArrowUpRight size={14} />
+                      </Button>
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Código en GitHub de ${project.title}`}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#10B981]/50 hover:text-[#10B981] dark:border-[#1E293B] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9]"
+                        >
+                          <LuGithub size={14} />
+                          Código
+                        </a>
+                        {project.demoUrl && (
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Demo de ${project.title}`}
+                            className="inline-flex items-center gap-1 text-xs font-medium text-[#10B981] hover:underline"
+                          >
+                            Demo
+                            <LuExternalLink size={13} />
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
-                )}
-              </div>
-
-              {/* Contenido */}
-              <div className="flex flex-1 flex-col gap-2.5 p-4 sm:p-5">
-                {/* Micro-badge de Destacado sutil integrado */}
-                {project.featured && (
-                  <div className="flex items-center">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200/90 bg-violet-50/90 px-2.5 py-0.5 text-[11px] font-semibold text-violet-700 shadow-xs dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300">
-                      <span className="relative flex h-1.5 w-1.5">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-75" />
-                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-violet-500" />
-                      </span>
-                      Destacado
-                    </span>
-                  </div>
-                )}
-
-                <h3 className="text-base sm:text-lg font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-violet-600 dark:text-white dark:group-hover:text-violet-300">
-                  {project.title}
-                </h3>
-
-                <p className="flex-1 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {project.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {project.tags.map((tag) => (
-                    <Badge key={tag} variant="outline">
-                      {tag}
-                    </Badge>
-                  ))}
                 </div>
-
-                {/* Barra de Acciones: Video Demo + Código + Demo Web */}
-                <div className="mt-1 flex flex-wrap items-center gap-4 border-t border-zinc-200/80 pt-3 dark:border-white/10">
-
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Código fuente de ${project.title}`}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
-                    >
-                      <LuGithub size={15} />
-                      Código
-                    </a>
-                  )}
-
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Demo de ${project.title}`}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-emerald-600 transition-colors hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
-                    >
-                      Demo web
-                      <LuExternalLink size={14} />
-                    </a>
-                  )}
-                </div>
-              </div>
+              </SpotlightCard>
             </motion.article>
           ))}
         </div>
       </Container>
 
-      {/* Modal Lightbox de Video (Lazy Loaded - Cero impacto de carga inicial) */}
-      <AnimatePresence>
-        {selectedProject && selectedProject.videoUrl && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl sm:p-6 lg:p-8"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 16 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-white/15 bg-zinc-900/95 shadow-2xl shadow-violet-500/10"
-            >
-              {/* Encabezado del Modal */}
-              <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-3.5 sm:px-6">
-                <div className="flex items-center gap-2.5">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-500" />
-                  </span>
-                  <h4 className="text-sm sm:text-base font-semibold text-white">
-                    {selectedProject.title}
-                  </h4>
-                </div>
-                <button
-                  onClick={() => setSelectedProject(null)}
-                  aria-label="Cerrar video"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
-                >
-                  <LuX size={18} />
-                </button>
-              </div>
-
-              {/* Reproductor de Video Inteligente: Archivo Directo (MP4/WebM) o Iframe (YouTube/Loom) */}
-              <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-black">
-                {selectedProject.videoUrl.endsWith(".mp4") ||
-                selectedProject.videoUrl.endsWith(".webm") ||
-                selectedProject.videoUrl.endsWith(".ogg") ||
-                selectedProject.videoUrl.startsWith("/videos/") ? (
-                  <video
-                    key={selectedProject.slug}
-                    src={selectedProject.videoUrl}
-                    controls
-                    autoPlay
-                    playsInline
-                    className="max-h-[75vh] w-full object-contain bg-black"
-                  >
-                    Tu navegador no soporta el formato de video.
-                  </video>
-                ) : (
-                  <iframe
-                    key={selectedProject.slug}
-                    src={`${selectedProject.videoUrl}${selectedProject.videoUrl.includes("?") ? "&" : "?"}autoplay=1&rel=0`}
-                    title={selectedProject.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="aspect-video max-h-[75vh] w-full border-0"
-                  />
-                )}
-              </div>
-
-              {/* Pie del Modal */}
-              <div className="flex shrink-0 flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-t border-white/5 bg-zinc-950/60 px-5 py-3 sm:px-6">
-                <p className="text-xs text-zinc-400 line-clamp-1 max-w-xl">
-                  {selectedProject.description}
-                </p>
-                <span className="hidden sm:inline-block text-[11px] text-zinc-500 shrink-0">
-                  Presiona <kbd className="rounded border border-white/15 bg-white/5 px-1 py-0.5 font-mono text-zinc-300">Esc</kbd> para cerrar
-                </span>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {selectedProject && (
+        <ProjectDetailModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </section>
   );
 }

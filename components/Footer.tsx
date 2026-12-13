@@ -7,7 +7,7 @@ import Container from "./ui/Container";
 const footerNav = [
   { label: "Inicio", href: "#inicio" },
   { label: "Proyectos", href: "#proyectos" },
-  { label: "Tecnologías", href: "#tecnologias" },
+  { label: "Habilidades", href: "#habilidades" },
   { label: "Contacto", href: "#contacto" },
 ];
 
@@ -15,51 +15,51 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-zinc-200 bg-white/50 dark:border-white/10 dark:bg-black/40">
-      <Container className="py-8 sm:py-12">
-        <div className="flex flex-col items-center gap-6 sm:gap-8 md:flex-row md:items-start md:justify-between">
-          <div className="flex flex-col items-center gap-2 text-center md:items-start md:text-left">
+    <footer className="border-t border-slate-200 bg-white/60 dark:border-[#1E293B] dark:bg-[#060A10]">
+      <Container className="py-8">
+        <div className="flex flex-col items-center gap-5 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-2.5">
             <Link href="#inicio" className="flex items-center gap-2.5">
-              <span className="relative flex h-8 w-8 sm:h-9 sm:w-9 overflow-hidden rounded-xl border border-violet-500/40 shadow-lg shadow-violet-600/25">
+              <span className="relative flex h-8 w-8 overflow-hidden rounded-xl border border-[#10B981]/40 bg-[#0D1420]">
                 <Image
                   src="/avatar.png"
                   alt={siteConfig.fullName}
                   fill
-                  sizes="36px"
+                  sizes="32px"
                   className="object-cover object-top"
                 />
               </span>
-              <span className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-white">
+              <span className="text-base font-bold text-slate-900 dark:text-[#F1F5F9]">
                 {siteConfig.name}
-                <span className="text-gradient">.</span>
+                <span className="text-[#10B981]">.</span>
               </span>
             </Link>
-            <p className="max-w-xs text-xs sm:text-sm text-zinc-500">
-              {siteConfig.role}
-            </p>
           </div>
 
-          <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+          <nav
+            aria-label="Navegación pie de página"
+            className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs sm:text-sm"
+          >
             {footerNav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                className="text-slate-600 transition-colors hover:text-[#10B981] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9]"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {socialLinks.map((social) => (
               <a
-                key={social.label}
+                key={social.id}
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-500 transition-all duration-300 hover:border-violet-400 hover:text-violet-700 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 dark:hover:border-violet-500/40 dark:hover:text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:border-[#10B981]/50 hover:text-[#10B981] dark:border-[#1E293B] dark:bg-[#0D1420] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9]"
               >
                 <social.icon size={16} />
               </a>
@@ -67,16 +67,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 sm:mt-10 flex flex-col items-center justify-between gap-3 border-t border-zinc-200 pt-6 text-[11px] sm:text-xs text-zinc-600 dark:border-white/10 sm:flex-row text-center sm:text-left">
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-slate-200 pt-5 text-center text-xs text-slate-500 dark:border-[#1E293B] dark:text-[#94A3B8] sm:flex-row">
           <p>
-            © {year} {siteConfig.fullName}. Todos los derechos reservados.
+            © {year} {siteConfig.fullName}
           </p>
-          <p className="flex items-center gap-1">
-            Hecho con{" "}
-            <span className="text-violet-600 dark:text-violet-400">Next.js</span>,{" "}
-            <span className="text-cyan-600 dark:text-cyan-400">Tailwind CSS</span> y{" "}
-            <span className="text-blue-600 dark:text-blue-400">Framer Motion</span>
-          </p>
+          <p>{siteConfig.role}</p>
         </div>
       </Container>
     </footer>

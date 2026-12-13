@@ -1,4 +1,4 @@
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
 type BadgeProps = {
@@ -9,22 +9,18 @@ type BadgeProps = {
 
 const variants: Record<NonNullable<BadgeProps["variant"]>, string> = {
   default:
-    "border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200",
+    "border-slate-200 bg-slate-100 text-slate-700 dark:border-[#1E293B] dark:bg-[#131C2B] dark:text-[#94A3B8]",
   outline:
-    "border-violet-300 text-violet-700 dark:border-violet-500/30 dark:text-violet-200",
+    "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-[#10B981]/30 dark:bg-[#10B981]/10 dark:text-[#10B981]",
   accent:
-    "bg-gradient-to-r from-blue-100 via-violet-100 to-cyan-100 border-violet-300 text-violet-700 dark:from-blue-500/20 dark:via-violet-500/20 dark:to-cyan-500/20 dark:border-violet-500/30 dark:text-violet-100",
+    "border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-[#818CF8]/30 dark:bg-[#818CF8]/10 dark:text-[#818CF8]",
 };
 
-export default function Badge({
-  children,
-  className,
-  variant = "default",
-}: BadgeProps) {
+export default function Badge({ children, className, variant = "default" }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur-sm",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium",
         variants[variant],
         className,
       )}

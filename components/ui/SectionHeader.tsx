@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 
 type SectionHeaderProps = {
   eyebrow?: string;
@@ -20,27 +20,27 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
       className={cn(
-        "mb-10 sm:mb-14 flex flex-col gap-3 sm:gap-4",
+        "mb-8 sm:mb-10 flex flex-col gap-2.5",
         align === "center" && "items-center text-center",
         className,
       )}
     >
       {eyebrow && (
-        <span className="inline-flex items-center gap-2 rounded-full border border-violet-300 bg-violet-100 px-3.5 py-1 text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300">
-          <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-emerald-700 dark:border-[#10B981]/30 dark:bg-[#10B981]/10 dark:text-[#10B981]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
           {eyebrow}
         </span>
       )}
-      <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-4xl lg:text-5xl">
+      <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F1F5F9] sm:text-3xl lg:text-4xl">
         {title}
       </h2>
       {description ? (
-        <p className="max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base lg:text-lg">
+        <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8] sm:text-base">
           {description}
         </p>
       ) : null}

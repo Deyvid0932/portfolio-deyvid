@@ -1,8 +1,9 @@
-import { LuGithub, LuLinkedin, LuMail, LuTwitter } from "react-icons/lu";
+import { LuGithub, LuLinkedin } from "react-icons/lu";
 import type { IconType } from "react-icons";
 import { siteConfig } from "./site";
 
 export type SocialLink = {
+  id: "linkedin" | "github";
   label: string;
   href: string;
   icon: IconType;
@@ -11,27 +12,17 @@ export type SocialLink = {
 
 export const socialLinks: SocialLink[] = [
   {
-    label: "GitHub",
-    href: siteConfig.github,
-    icon: LuGithub,
-    handle: "@Deyvid0932",
-  },
-  {
+    id: "linkedin",
     label: "LinkedIn",
     href: siteConfig.linkedin,
     icon: LuLinkedin,
     handle: "/in/deyvid-jair-chupillon-silva",
   },
   {
-    label: "Correo",
-    href: siteConfig.gmailUrl,
-    icon: LuMail,
-    handle: siteConfig.email,
-  },
-  {
-    label: "X",
-    href: "https://x.com",
-    icon: LuTwitter,
-    handle: "@deyvid",
+    id: "github",
+    label: "GitHub",
+    href: siteConfig.github,
+    icon: LuGithub,
+    handle: "@Deyvid0932",
   },
 ];

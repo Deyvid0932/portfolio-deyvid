@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
+import MotionProvider from "@/components/ui/MotionProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,40 +15,45 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.fullName} · ${siteConfig.role}`,
-    template: `%s | ${siteConfig.fullName}`,
+    default: `${siteConfig.name} | ${siteConfig.role}`,
+    template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [
-    "Ingeniero de Software",
-    "Arquitecto de IA",
-    "Desarrollador Fullstack",
-    "Next.js",
-    "React",
+    "Deyvid Jair Chupillon Silva",
+    "Desarrollador Full Stack",
+    "Junior Full Stack Developer",
+    "Junior Backend Developer",
+    "Junior AI Developer",
+    "Integración de Inteligencia Artificial",
+    "UTP Ingeniería de Software",
     "TypeScript",
+    "Spring Boot",
+    "FastAPI",
     "RAG",
-    "Inteligencia Artificial",
+    "LLM",
   ],
   authors: [{ name: siteConfig.fullName, url: siteConfig.github }],
   creator: siteConfig.fullName,
   openGraph: {
     type: "website",
-    locale: "es_ES",
-    url: "https://deyvid.dev",
-    siteName: siteConfig.fullName,
-    title: `${siteConfig.fullName} · ${siteConfig.role}`,
+    locale: "es_PE",
+    url: siteConfig.siteUrl,
+    siteName: `${siteConfig.name} — Portfolio`,
+    title: `${siteConfig.name} | ${siteConfig.role}`,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.fullName} · ${siteConfig.role}`,
+    title: `${siteConfig.name} | ${siteConfig.role}`,
     description: siteConfig.description,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#060A10",
   width: "device-width",
   initialScale: 1,
 };
@@ -80,8 +86,8 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300">
-        {children}
+      <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-200">
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );
