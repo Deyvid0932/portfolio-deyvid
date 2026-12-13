@@ -6,7 +6,8 @@ export default function ThemeToggle() {
   const toggle = () => {
     const root = document.documentElement;
     const next = root.classList.toggle("dark");
-    localStorage.setItem("portfolio-theme", next ? "dark" : "light");
+    root.style.colorScheme = next ? "dark" : "light";
+    localStorage.setItem("portfolio-theme-v2", next ? "dark" : "light");
   };
 
   return (

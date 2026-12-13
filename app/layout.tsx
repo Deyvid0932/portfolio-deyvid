@@ -61,13 +61,17 @@ export const viewport: Viewport = {
 const themeScript = `
 (function () {
   try {
-    var stored = localStorage.getItem("portfolio-theme");
+    var stored = localStorage.getItem("portfolio-theme-v2");
     if (stored === "light") {
       document.documentElement.classList.remove("dark");
+      document.documentElement.style.colorScheme = "light";
     } else {
       document.documentElement.classList.add("dark");
+      document.documentElement.style.colorScheme = "dark";
     }
-  } catch (e) {}
+  } catch (e) {
+    document.documentElement.classList.add("dark");
+  }
 })();
 `;
 
