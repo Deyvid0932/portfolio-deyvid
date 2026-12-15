@@ -136,7 +136,7 @@ export default function Hero() {
             >
               <span className="inline-flex items-center gap-1.5">
                 <LuMapPin size={16} className="text-[#10B981]" />
-                {siteConfig.location} · UTP (4.º ciclo)
+                {siteConfig.location} · UTP (5.º ciclo)
               </span>
               <span className="h-4 w-px bg-slate-300 dark:bg-[#1E293B]" />
               <div className="flex items-center gap-4">

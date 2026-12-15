@@ -4,7 +4,7 @@ export const siteConfig = {
   role: "Desarrollador Full Stack | Integración de Inteligencia Artificial",
   availability: "Disponible para oportunidades Junior (Full Stack / Backend / IA)",
   description:
-    "Soy estudiante de Ingeniería de Software en la Universidad Tecnológica del Perú (UTP), actualmente en 4.º ciclo. Tengo experiencia práctica desarrollando proyectos freelance y aplicaciones que resuelven problemas reales, combinando desarrollo Full Stack, backend e integración de inteligencia artificial.",
+    "Soy estudiante de Ingeniería de Software en la Universidad Tecnológica del Perú (UTP), actualmente en 5.º ciclo. Tengo experiencia práctica desarrollando proyectos freelance y aplicaciones que resuelven problemas reales, combinando desarrollo Full Stack, backend e integración de inteligencia artificial.",
   location: "Perú",
   email: "chupillonsilvadeyvid@gmail.com",
   gmailUrl:
@@ -17,6 +17,6 @@ export const siteConfig = {
     institution: "Universidad Tecnológica del Perú (UTP)",
     career: "Ingeniería de Software",
     status: "En curso",
-    cycle: "4.º ciclo",
+    cycle: "5.º ciclo",
   },
 } as const;

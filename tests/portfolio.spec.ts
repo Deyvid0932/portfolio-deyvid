@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Portfolio de Deyvid — Suite E2E Completa", () => {
-  test("1. estructura principal, 4 pestañas, perfil UTP 4.º ciclo y cero errores de consola", async ({
+  test("1. estructura principal, 4 pestañas, perfil UTP 5.º ciclo y cero errores de consola", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -29,7 +29,7 @@ test.describe("Portfolio de Deyvid — Suite E2E Completa", () => {
       await expect(page.locator(`section#${id}`)).toBeVisible();
     }
 
-    // Hero + ProfileStrip (UTP 4.º ciclo + Freelance)
+    // Hero + ProfileStrip (UTP 5.º ciclo + Freelance)
     await expect(
       page
         .locator("section#inicio")
@@ -38,7 +38,7 @@ test.describe("Portfolio de Deyvid — Suite E2E Completa", () => {
     await expect(
       page.getByRole("heading", { name: "Universidad Tecnológica del Perú (UTP)" }),
     ).toBeVisible();
-    await expect(page.getByText(/4\.º ciclo · En curso/)).toBeVisible();
+    await expect(page.getByText(/5\.º ciclo · En curso/)).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "Experiencia práctica" }),
     ).toBeVisible();
